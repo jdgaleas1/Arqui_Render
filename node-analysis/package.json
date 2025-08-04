@@ -1,0 +1,16 @@
+{
+  "name": "node-analysis",
+  "version": "1.0.0",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "keyword-extractor": "^0.0.22",
+    "node-nlp": "^5.0.0-alpha.5",
+    "pg": "^8.11.1",
+    "sentiment": "^5.0.2"
+  }
+}

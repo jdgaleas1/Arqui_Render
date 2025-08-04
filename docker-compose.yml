@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+
+  # 🟨 Servicio de Submisión (Python + FastAPI)
+  python-service:
+    build: ./python-service
+    container_name: python-service
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - node-analysis
+    environment:
+      - DB_URL=postgresql://postgres:postgres@db:5432/analyticoresystem
+    networks:
+      - analytinet
+
+  # 🟩 Servicio de Análisis (Node.js + Express)
+  node-analysis:
+    build: ./node-analysis
+    container_name: node-analysis
+    ports:
+      - "3001:3001"
+    depends_on:
+      - db
+    networks:
+      - analytinet
+
+  # 🟥 Frontend React (opcional en esta etapa)
+  frontend:
+   build: ./frontend
+   container_name: frontend
+   ports:
+     - "3000:3000" 
+   depends_on:
+     - python-service
+   networks:
+     - analytinet
+
+  # 🗃️ Base de datos PostgreSQL
+  db:
+    image: postgres:15
+    container_name: db
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=analyticoresystem
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - analytinet
+
+volumes:
+  pgdata:
+
+networks:
+  analytinet:
